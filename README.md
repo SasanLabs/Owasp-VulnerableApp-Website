@@ -26,7 +26,8 @@
 </p>
 
 <p align="center">
-  <a href="https://sasanlabs.github.io/Owasp-VulnerableApp-Website/"><strong>Live site »</strong></a>
+  <a href="https://github.com/SasanLabs/Owasp-VulnerableApp-Website"><strong>Live site »</strong></a>
+  <a>Update this link on readme when website is deployed</a>
 </p>
 
 ---
