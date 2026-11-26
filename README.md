@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/assets/owasp.png" alt="OWASP" width="140" />
+  <!-- <img src="public/assets/owasp.png" alt="OWASP" width="140" /> -->
   <img src="public/assets/vulnerableapp.png" alt="VulnerableApp" width="300">
 </p>
 
