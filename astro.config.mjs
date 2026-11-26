@@ -1,0 +1,14 @@
+// @ts-check
+import { defineConfig } from "astro/config";
+
+// Deployed as a GitHub Pages *project* site (not a custom domain), so pages
+// are served under /Owasp-VulnerableApp-Website/ and every internal link
+// needs that prefix. Astro adds it automatically wherever `base` is used
+// (e.g. `import.meta.env.BASE_URL`) and in its own generated links.
+//
+// If the project later moves to a custom domain (a `public/CNAME` file),
+// change `base` back to "/" and update the workflow accordingly.
+export default defineConfig({
+  site: "https://sasanlabs.github.io",
+  base: "/",
+});

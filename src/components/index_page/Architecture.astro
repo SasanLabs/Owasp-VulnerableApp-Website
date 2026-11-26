@@ -1,0 +1,83 @@
+---
+import JavaIcon from "./icons/java.astro";
+import JspIcon from "./icons/jsp.astro";
+import PhpIcon from "./icons/php.astro";
+import LlmIcon from "./icons/llm.astro";
+
+const labs = [
+  {
+    accent: "#ea5803",
+    Icon: JavaIcon,
+    name: "VulnerableApp",
+    stack: "(Java / Spring)",
+    desc: "The core lab. Intentionally vulnerable Java modules for scanner testing, security research, and training.",
+  },
+  {
+    accent: "#d93230",
+    Icon: JspIcon,
+    name: "VulnerableApp-JSP",
+    stack: "(JSP Security Lab)",
+    desc: "JSP-based scenarios for evaluating web scanners, payloads, and manual testing techniques.",
+  },
+  {
+    accent: "#3d6ef2",
+    Icon: PhpIcon,
+    name: "VulnerableApp-PHP",
+    stack: "(PHP Security Lab)",
+    desc: "PHP applications covering modern web vulnerability classes.",
+  },
+  {
+    accent: "#cb30e0",
+    Icon: LlmIcon,
+    name: "LLMForge",
+    stack: "(AI / LLM Security)",
+    desc: "A lab for testing, evaluating, and red-teaming LLM and prompt-based systems.",
+  },
+];
+---
+
+<section class="section" id="arch" style="margin-top: 0">
+  <div class="arch-panel">
+    <h2 class="gradient-text">OWASP VulnerableApp Architecture</h2>
+    <div class="arch-box">
+      <div class="arch-facade">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <b>VulnerableApp-Facade</b>
+          <em>(Unified UI + Gateway Layer)</em>
+        </div>
+        <p>
+          A gateway that routes requests to each lab and provides a common UI
+          &amp; API schema across all backends. It contains no vulnerabilities
+          itself.
+        </p>
+      </div>
+      <div class="arch-row">
+        <div class="arch-track" id="track">
+          {labs.map(({ Icon, ...lab }) => (
+            <article class="arch-card" style={`--accent:${lab.accent}`}>
+              <span class="arch-tile">
+                <Icon />
+              </span>
+              <div class="arch-card-title">
+                <b>{lab.name}</b>
+                <span>{lab.stack}</span>
+              </div>
+              <p>{lab.desc}</p>
+            </article>
+          ))}
+        </div>
+        <button class="arch-next" id="next" aria-label="Scroll labs">
+          <svg width="39" height="39" viewBox="0 0 39 39" fill="none">
+            <path
+              d="M15 12l10 7-10 8"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

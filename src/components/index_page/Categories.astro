@@ -1,0 +1,37 @@
+---
+import { categories, displayOrder } from "../../data/categories.js";
+const cards = displayOrder.map((i) => categories[i]);
+---
+
+<section class="section categories" id="categories">
+  <div class="section-head">
+    <h2 class="gradient-text">20+ vulnerability categories, and growing</h2>
+    <p>
+      From SQL Injection to cache poisoning, each with escalating difficulty
+      levels designed specifically for rigorous security scanner benchmarking.
+    </p>
+  </div>
+  <div id="cat" tabindex="0" aria-label="Vulnerability categories">
+    {cards.map((c) => (
+      <article class="cat-card">
+        <div class="cat-card-head">
+          <span class="icon-box">
+            <svg width="24" height="24">
+              <use href={`#${c.icon}`} />
+            </svg>
+          </span>
+          <span class="cwe-pill">{c.cwe}</span>
+        </div>
+        <div>
+          <h3>{c.title}</h3>
+          <p>{c.desc}</p>
+        </div>
+        <div class="tag-list">
+          {c.tags.map((t) => (
+            <span>{t}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

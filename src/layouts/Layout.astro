@@ -1,0 +1,49 @@
+---
+import Icons from "../components/Icons.astro";
+import "../styles/global.css";
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "VulnerableApp – Benchmark your security scanner against a known target",
+  description = "OWASP VulnerableApp: reproducible vulnerability labs for testing and benchmarking SAST & DAST scanners.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    {/* Runs before first paint so the page never flashes the wrong theme */}
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.theme ||
+          (matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark");
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <Icons />
+    <slot />
+    {/* Announces copy-to-clipboard results to screen readers; see src/scripts/main.js */}
+    <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

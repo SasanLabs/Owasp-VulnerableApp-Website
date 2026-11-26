@@ -1,0 +1,79 @@
+---
+import { RELEASES_URL } from "../../config.js";
+---
+
+<section class="section" id="get-started">
+  <div class="section-head">
+    <span class="eyebrow">get started</span>
+    <h2 class="gradient-text">Two ways to run it</h2>
+    <p>
+      Run the full ecosystem with Docker Compose, or a single JAR with no
+      dependency beyond Java.
+      <br />
+      Both run locally with one command.
+    </p>
+  </div>
+  <div class="start-grid">
+    <article class="start-card">
+      <div>
+        <h3>Docker Compose — full stack</h3>
+        <small>Best for: benchmarking and realistic scans</small>
+      </div>
+      <p>
+        Runs the complete stack: the core Java app, extra vulnerable services
+        (JSP, PHP, LLMForge), and the modern React UI.
+      </p>
+      <div class="command-box">
+        <code>docker-compose pull &amp;&amp; docker-compose up</code>
+        <button
+          class="copy-btn"
+          data-copy="docker-compose pull && docker-compose up"
+          aria-label="Copy command"
+        >
+          <svg width="22" height="22">
+            <use href="#cp" />
+          </svg>
+        </button>
+      </div>
+      <ul>
+        <li>Available at http://localhost</li>
+        <li>
+          This method will run the latest unreleased version. If you want to run
+          the latest released version, please use docker&nbsp;
+          <b style="font-weight: 600">latest</b>&nbsp;tag.
+        </li>
+      </ul>
+    </article>
+    <article class="start-card">
+      <div>
+        <h3>Standalone JAR - minimal setup</h3>
+        <small>Best for: development, debugging and fast setup</small>
+      </div>
+      <p>
+        Run just the application with the legacy UI.
+        <br />
+        No Docker needed - Only java.
+      </p>
+      <div class="command-box">
+        <code>java -jar VulnerableApp-*.jar</code>
+        <button
+          class="copy-btn"
+          data-copy="java -jar VulnerableApp-*.jar"
+          aria-label="Copy command"
+        >
+          <svg width="22" height="22">
+            <use href="#cp" />
+          </svg>
+        </button>
+      </div>
+      <ul>
+        <li>
+          Download the JAR from the <a href={RELEASES_URL}>releases page</a>
+        </li>
+        <li>Run it - the app starts in under a minute</li>
+        <li class="tall">Open http://localhost:9090/VulnerableApp</li>
+        <li class="tall">Step through vulnerability code in your IDE</li>
+      </ul>
+    </article>
+  </div>
+</section>
