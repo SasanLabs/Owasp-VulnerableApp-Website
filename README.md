@@ -167,4 +167,4 @@ This project is licensed under the **Apache License 2.0** — see [`LICENSE`](./
 
 ---
 
-<p align="center">Built with ❤️ for the application security community.</p>
+<!-- <p align="center">Built with ❤️ for the application security community.</p> -->
