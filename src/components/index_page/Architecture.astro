@@ -1,8 +1,8 @@
 ---
-import JavaIcon from "./icons/java.astro";
-import JspIcon from "./icons/jsp.astro";
-import PhpIcon from "./icons/php.astro";
-import LlmIcon from "./icons/llm.astro";
+import JavaIcon from "../../../public/assets/java.png";
+import JspIcon from "../../../public/assets/jsp.png";
+import PhpIcon from "../../../public/assets/php.png";
+import LlmIcon from "../../../public/assets/llm.png";
 
 const labs = [
   {
@@ -53,10 +53,10 @@ const labs = [
       </div>
       <div class="arch-row">
         <div class="arch-track" id="track">
-          {labs.map(({ Icon, ...lab }) => (
+          {labs.map((lab) => (
             <article class="arch-card" style={`--accent:${lab.accent}`}>
               <span class="arch-tile">
-                <Icon />
+                <img src={lab.Icon.src} alt={`${lab.name} icon`} />
               </span>
               <div class="arch-card-title">
                 <b>{lab.name}</b>

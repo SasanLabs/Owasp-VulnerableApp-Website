@@ -6,7 +6,7 @@
 <h1 align="center">OWASP VulnerableApp Website</h1>
 
 <p align="center">
-  The official landing page for <a href="https://github.com/SasanLabs/VulnerableApp">OWASP VulnerableApp</a> —
+  The official landing page for <a href="https://sasanlabs.github.io/Owasp-VulnerableApp-Website/">OWASP VulnerableApp</a> —
   a platform of intentionally vulnerable labs for testing and benchmarking SAST and DAST security scanners.
 </p>
 

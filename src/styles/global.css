@@ -924,6 +924,7 @@ footer {
   display: flex;
 }
 .footer-menu div {
+  /* justify-content: flex-start; */
   width: 217px;
   display: flex;
   flex-direction: column;

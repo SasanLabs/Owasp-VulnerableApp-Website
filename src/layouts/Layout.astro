@@ -1,5 +1,4 @@
 ---
-import Icons from "../components/Icons.astro";
 import "../styles/global.css";
 
 export interface Props {
@@ -26,6 +25,7 @@ const {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     {/* Runs before first paint so the page never flashes the wrong theme */}
     <script is:inline>
       try {
@@ -38,7 +38,6 @@ const {
     </script>
   </head>
   <body>
-    <Icons />
     <slot />
     {/* Announces copy-to-clipboard results to screen readers; see src/scripts/main.js */}
     <p class="sr-only" id="live" role="status" aria-live="polite"></p>

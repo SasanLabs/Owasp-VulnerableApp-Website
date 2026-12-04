@@ -1,13 +1,13 @@
 ---
-import { LIVE_LABS_URL, GITHUB_URL } from "../config.js";
-const owaspLogo = `/assets/owasp.png`;
+import { Icon } from "astro-icon/components";
+import { LIVE_LABS_URL, GITHUB_URL, OWASP_PROJECT_URL } from "../config.js";
+const VulnerableAppLogo = `./assets/logo.png`;
+const owaspLogo = `./assets/owasp.png`;
 ---
 
 <nav id="nav">
   <a class="brand" href="#">
-    <svg width="25" height="30">
-      <use href="#logo" />
-    </svg>
+    <img src={VulnerableAppLogo} alt="VulnerableApp" width="25" height="30" />
     <span class="gradient-text">VulnerableApp</span>
   </a>
   <div class="nav-links">
@@ -24,13 +24,22 @@ const owaspLogo = `/assets/owasp.png`;
     </a>
   </div>
   <div class="nav-actions">
-    <img
-      class="owasp-logo"
-      src={owaspLogo}
-      alt="OWASP"
-      width="86"
-      height="30"
-    />
+    <a
+      class="owasp-link"
+      href={OWASP_PROJECT_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="OWASP Project"
+    >
+      <img
+        class="owasp-logo"
+        src={owaspLogo}
+        alt="OWASP"
+        width="86"
+        height="30"
+      />
+    </a>
+
     <button class="btn btn-icon" id="theme" aria-label="Toggle light/dark mode">
       <svg
         class="sun"
@@ -53,9 +62,7 @@ const owaspLogo = `/assets/owasp.png`;
       </svg>
     </button>
     <a class="btn btn-github" href={GITHUB_URL}>
-      <svg width="24" height="24">
-        <use href="#gh" />
-      </svg>
+      <Icon name="simple-icons:github" size={24} aria-hidden="true" />
       <span>GitHub</span>
     </a>
     <a class="btn btn-primary" href={LIVE_LABS_URL}>

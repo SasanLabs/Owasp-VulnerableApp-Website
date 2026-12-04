@@ -16,9 +16,13 @@ const cards = displayOrder.map((i) => categories[i]);
       <article class="cat-card">
         <div class="cat-card-head">
           <span class="icon-box">
-            <svg width="24" height="24">
-              <use href={`#${c.icon}`} />
-            </svg>
+            <img
+              src={c.icon}
+              alt=""
+              width="24"
+              height="24"
+              aria-hidden="true"
+            />
           </span>
           <span class="cwe-pill">{c.cwe}</span>
         </div>

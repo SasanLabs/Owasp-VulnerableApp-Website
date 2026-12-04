@@ -1,26 +1,74 @@
 ---
-import { GITHUB_URL } from "../config.js";
-const owaspLogo = "/assets/owasp.png";
+import {
+  GITHUB_URL,
+  FACADE_URL,
+  JSP_URL,
+  PHP_URL,
+  LLMFORGE_URL,
+  DOCS_URL,
+  GETTING_STARTED_URL,
+  BENCHMARKING_URL,
+  DISCUSSIONS_URL,
+  ISSUES_URL,
+  CONTRIBUTING_URL,
+  OWASP_PROJECT_URL,
+  OWASP_CHEATSHEETS_URL,
+  OWASP_TOP_10_URL,
+  LIVE_LABS_URL,
+} from "../config.js";
+import { Icon } from "astro-icon/components";
+
+const VulnerableAppLogo = `./assets/logo.png`;
+const owaspLogo = "./assets/owasp.png";
 
 const footerMenu = [
   {
     heading: "Explore",
-    links: ["Challenges", "Vulnerabilities", "Benchmarking", "Other Features"],
+    links: [
+      { label: "Challenges", url: "/" },
+      { label: "Vulnerabilities", url: "/" },
+      // TODO :
+      // right now it is pointing to the https://sasanlabs.github.io/VulnerableApp/
+      // let me know this is how you want to navigate to the benchmarking page
+      // or you want to navigate to the benchmarking page from this website?
+      // which would be developed in future updates.
+      { label: "Benchmarking", url: BENCHMARKING_URL, external: true },
+      { label: "Live Labs", url: LIVE_LABS_URL, external: true },
+      { label: "Other Features", url: "/" },
+    ],
   },
   {
     heading: "Learn",
     links: [
-      "OWASP Cheat Sheets",
-      "Documentation",
-      "Getting Started",
-      "Security Resources",
+      { label: "Documentation", url: DOCS_URL, external: true },
+      { label: "Getting Started", url: GETTING_STARTED_URL, external: true },
+      {
+        label: "OWASP Cheat Sheets",
+        url: OWASP_CHEATSHEETS_URL,
+        external: true,
+      },
+      { label: "OWASP Top 10", url: OWASP_TOP_10_URL, external: true },
+    ],
+  },
+  {
+    heading: "Repositories",
+    links: [
+      { label: "Main Repository", url: GITHUB_URL, external: true },
+      { label: "Facade", url: FACADE_URL, external: true },
+      { label: "JSP", url: JSP_URL, external: true },
+      { label: "PHP", url: PHP_URL, external: true },
+      { label: "LLMForge", url: LLMFORGE_URL, external: true },
     ],
   },
   {
     heading: "Community",
-    links: ["GitHub", "Contribute", "Report and Issue", "Discussions"],
+    links: [
+      { label: "Contribute", url: CONTRIBUTING_URL, external: true },
+      { label: "Report an Issue", url: ISSUES_URL, external: true },
+      { label: "Discussions", url: DISCUSSIONS_URL, external: true },
+      { label: "OWASP Project", url: OWASP_PROJECT_URL, external: true },
+    ],
   },
-  { heading: "Sasanlabs", links: ["About SasanLabs", "GitHub"] },
 ];
 ---
 
@@ -29,9 +77,7 @@ const footerMenu = [
     <div class="footer-brand">
       <div>
         <a class="brand" href="#">
-          <svg width="25" height="30">
-            <use href="#logo" />
-          </svg>
+          <img src={VulnerableAppLogo} alt="VulnerableApp" width="25" height="30" />
           <span class="gradient-text">VulnerableApp</span>
         </a>
         <p>
@@ -40,29 +86,38 @@ const footerMenu = [
         </p>
       </div>
       <div class="social-links">
-        <a href="#" aria-label="YouTube">
-          <svg width="24" height="24">
-            <use href="#yt" />
-          </svg>
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+        >
+          <Icon name="simple-icons:github" size={24} aria-hidden="true" />
         </a>
-        <a href="#" aria-label="Twitter">
-          <svg width="24" height="24">
-            <use href="#tw" />
-          </svg>
-        </a>
-        <a href={GITHUB_URL} aria-label="GitHub">
-          <svg width="24" height="24">
-            <use href="#gh" />
-          </svg>
-        </a>
+
+        <!-- TODO : Add social media links -->
+        <Icon
+          name="simple-icons:youtube"
+          size={24}
+          role="img"
+          aria-label="YouTube"
+        />
+        <Icon name="simple-icons:x" size={24} role="img" aria-label="X" />
       </div>
     </div>
-    <div class="footer-menu">
+    <div class="footer-menu" >
       {footerMenu.map((col) => (
         <div>
           <b>{col.heading}</b>
-          {col.links.map((label) => (
-            <a href="#">{label}</a>
+
+          {col.links.map((link) => (
+            <a
+              href={link.url}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noopener noreferrer" : undefined}
+            >
+              {link.label}
+            </a>
           ))}
         </div>
       ))}

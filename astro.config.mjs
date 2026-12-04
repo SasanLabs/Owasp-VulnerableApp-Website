@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import icon from "astro-icon";
 
 // Deployed as a GitHub Pages *project* site (not a custom domain), so pages
 // are served under /Owasp-VulnerableApp-Website/ and every internal link
@@ -10,5 +11,12 @@ import { defineConfig } from "astro/config";
 // change `base` back to "/" and update the workflow accordingly.
 export default defineConfig({
   site: "https://sasanlabs.github.io",
-  base: "/",
+  base: "/Owasp-VulnerableApp-Website",
+  integrations: [
+    icon({
+      include: {
+        "simple-icons": ["github", "youtube", "x"],
+      },
+    }),
+  ],
 });
