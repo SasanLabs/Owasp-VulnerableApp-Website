@@ -4,6 +4,13 @@ import { useCases } from "../../data/use-cases.js";
 ---
 
 <section class="section" id="use-cases">
+  
+  <i
+    class="glow"
+    aria-hidden="true"
+    style="--x:calc(100% - 10px);--y:47px;--w:996px;--h:84px;--o:0.6;--rot:-36.6deg;--blur:0px;--c:var(--glow-bar)"
+  ></i>
+
   <div class="section-head">
     <span class="eyebrow">USE CASES</span>
     <h2 class="gradient-text">
@@ -19,12 +26,7 @@ import { useCases } from "../../data/use-cases.js";
     {useCases.map((u) => (
       <article class="usecase-card">
         <span class="icon-box">
-          <Icon
-            name={u.icon}
-            width="24"
-            height="24"
-            aria-hidden="true"
-          />
+          <Icon name={u.icon} width="24" height="24" aria-hidden="true" />
         </span>
         <div>
           <h3>{u.title}</h3>

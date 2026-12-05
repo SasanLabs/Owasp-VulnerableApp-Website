@@ -1,52 +1,20 @@
 ---
 import { LIVE_LABS_URL, GITHUB_URL } from "../../config.js";
-
-// Seven decorative background glows, positioned to match the Figma frames
-// (304:1725 dark, 362:20 light) on the 1440px design canvas.
-const glows = [
-  { w: 846, h: 98, x: -415, y: -34, blur: 161, color: "--glow-hero", rot: 30 },
-  {
-    w: 190,
-    h: 290,
-    x: 1275,
-    y: 310,
-    blur: 146,
-    color: "--glow-vector",
-    rot: 25,
-  },
-  { w: 140, h: 120, x: 110, y: 648, blur: 128, color: "--glow-vector", rot: 0 },
-  {
-    w: 380,
-    h: 150,
-    x: 1071,
-    y: 1949,
-    blur: 184,
-    color: "--glow-vector",
-    rot: 0,
-  },
-  { w: 380, h: 150, x: -263, y: 2429, blur: 184, color: "--glow-left", rot: 0 },
-  {
-    w: 250,
-    h: 105,
-    x: -156,
-    y: 3144,
-    blur: 95,
-    color: "--glow-vector",
-    rot: 0,
-  },
-  { w: 846, h: 54, x: 1007, y: 3369, blur: 62, color: "--glow-bar", rot: -37 },
-];
 ---
 
-{glows.map((g) => (
+<header class="hero">
+
+  <i
+    class="glow"    
+    aria-hidden="true"
+    style="--x:98px;--y:75px;--w:1046px;--h:98px;--rot:30deg;--o:0.8;--blur:161px;--c:var(--glow-hero);--lx:44px;--ly:51px"
+  ></i>
   <i
     class="glow"
-    style={`width:${g.w}px;height:${g.h}px;left:calc(50% - 720px + ${g.x}px);top:${g.y}px;background:var(${g.color});filter:blur(${g.blur}px);transform:rotate(${g.rot}deg)`}
-  />
-))}
+    aria-hidden="true"
+    style="--x:calc(100% - 100px);--y:515px;--w:232px;--h:325px;--rot:24.8deg;--o:0.3;--blur:146px;--c:var(--glow-vector)"
+  ></i>
 
-<header class="hero">
-  
   <div>
     <h1 class="gradient-text">
       Benchmark your security scanner against a known target

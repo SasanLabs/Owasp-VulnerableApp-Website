@@ -30,10 +30,10 @@
   --tag-bg: #08061f;
   --tag-text: #6b7280;
   --footer-bg: #10062a;
-  --glow-hero: rgba(203, 48, 224, 0.8);
-  --glow-vector: rgba(203, 48, 224, 0.5);
-  --glow-bar: rgba(203, 48, 224, 0.4);
-  --glow-left: rgba(203, 48, 224, 0.5);
+  --glow-hero: rgb(203, 48, 224);
+  --glow-vector: rgb(203, 48, 224);
+  --glow-bar: rgb(203, 48, 224);
+  --glow-left: rgb(203, 48, 224);
   --btn2-bg: #fff;
   --btn2-text: #404040;
   --btn2-border: rgba(0, 0, 0, 0.38);
@@ -88,10 +88,10 @@
   --tag-bg: #f3f4f6;
   --tag-text: #4a4a4a;
   --footer-bg: #ffeadb;
-  --glow-hero: rgba(234, 88, 4, 0.45);
-  --glow-vector: rgba(234, 88, 4, 0.4);
-  --glow-bar: rgba(234, 88, 4, 0.4);
-  --glow-left: rgba(203, 48, 224, 0.16);
+  --glow-hero: rgb(234, 88, 4);
+  --glow-vector: rgb(234, 88, 4);
+  --glow-bar: rgb(234, 88, 4);
+  --glow-left: rgb(234, 88, 4);
   --btn2-text: #767676;
   --btn2-border: #ff6003;
   --btn1-border: rgba(255, 255, 255, 0.4);
@@ -339,10 +339,24 @@ h1 {
 }
 .glow {
   position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  translate: -50% -50%;
+  rotate: var(--rot, 0deg);
+  background: var(--c);
+  opacity: var(--o, 1);
+  filter: blur(var(--blur, 120px));
   border-radius: 999px;
   filter: blur(120px);
   pointer-events: none;
   z-index: 0;
+}
+
+[data-theme="light"] .glow {
+  left: var(--lx, var(--x));
+  top: var(--ly, var(--y));
 }
 [data-theme="light"] .btn-hero {
   border-color: rgba(255, 255, 255, 0.4);
@@ -416,26 +430,6 @@ h1 {
   margin: 100px auto 0;
   padding: 0 24px;
 }
-/* #arch {
-  background-image: radial-gradient(ellipse 30rem 24rem at 85% 50%, var(--glow-vector), transparent 70%);
-  background-repeat: no-repeat;
-}
-#features {
-  background-image: radial-gradient(ellipse 24rem 16rem at 92% 50%, var(--glow-vector), transparent 70%);
-  background-repeat: no-repeat;
-}
-.categories {
-  background-image: radial-gradient(ellipse 24rem 16rem at 0% 50%, var(--glow-left), transparent 70%);
-  background-repeat: no-repeat;
-}
-#get-started {
-  background-image: radial-gradient(ellipse 20rem 14rem at 5% 55%, var(--glow-vector), transparent 70%);
-  background-repeat: no-repeat;
-}
-#use-cases {
-  background-image: radial-gradient(ellipse 42rem 8rem at 100% 100%, var(--glow-bar), transparent 70%);
-  background-repeat: no-repeat;
-} */
 .section-head {
   text-align: center;
   display: flex;

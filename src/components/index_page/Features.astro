@@ -3,18 +3,21 @@ import { features } from "../../data/features";
 ---
 
 <section class="section" id="features">
+  <i
+    class="glow"
+    aria-hidden="true"
+    style="--x:calc(100% - 179px);--y:calc(100% + 110px);--w:442px;--h:190px;--o:0.3;--blur:184px;--c:var(--glow-vector)"
+  ></i>
   <div class="section-head">
     <span class="eyebrow">Key Features</span>
     <h2 class="gradient-text">What's included</h2>
   </div>
   <div class="features-grid">
-    {
-      features.map((f) => (
-        <div>
-          <h3>{f.title}</h3>
-          <p>{f.desc}</p>
-        </div>
-      ))
-    }
+    {features.map((f) => (
+      <div>
+        <h3>{f.title}</h3>
+        <p>{f.desc}</p>
+      </div>
+    ))}
   </div>
 </section>
