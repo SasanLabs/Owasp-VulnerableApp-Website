@@ -13,10 +13,10 @@ import { useCases } from "../../data/use-cases.js";
 
   <div class="section-head">
     <span class="eyebrow">USE CASES</span>
-    <h2 class="gradient-text">
+    <h2 class="section-title gradient-text">
       Built for Security Testing. Designed for Learning.
     </h2>
-    <p>
+    <p class="section-description">
       Whether you're building scanners, testing defenses, or teaching
       application security, VulnerableApp provides a controlled environment to
       explore real vulnerabilities and measure results.
@@ -36,3 +36,74 @@ import { useCases } from "../../data/use-cases.js";
     ))}
   </div>
 </section>
+
+<style>
+  .usecase-grid {
+    max-width: 1136px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .usecase-card {
+    padding: 22px;
+    background: var(--surface-bg);
+    border: 0.5px solid var(--surface-border);
+    border-radius: 12px;
+    backdrop-filter: blur(50px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .usecase-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(234, 88, 3, 0.15);
+  }
+
+  .usecase-card h3 {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 28.8px;
+    color: var(--text-heading);
+    margin-bottom: 10px;
+  }
+
+  .usecase-card p {
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--text-body);
+  }
+
+  :global([data-theme="light"]) .usecase-card {
+    box-shadow: 0 10px 30px rgba(234, 88, 3, 0.1);
+  }
+
+  @media (max-width: 1180px) {
+    .usecase-card p {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .usecase-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .usecase-card h3 {
+      font-size: 21px;
+    }
+
+    .usecase-card p {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+</style>

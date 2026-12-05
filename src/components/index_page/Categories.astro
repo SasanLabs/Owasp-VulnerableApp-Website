@@ -18,7 +18,12 @@ import { categories } from "../../data/categories.js";
       levels designed specifically for rigorous security scanner benchmarking.
     </p>
   </div>
-  <div id="cat" tabindex="0" aria-label="Vulnerability categories">
+  <div
+    class="categories-track"
+    id="cat"
+    tabindex="0"
+    aria-label="Vulnerability categories"
+  >
     {categories.map((c) => (
       <article class="cat-card">
         <div class="cat-card-head">
@@ -42,3 +47,147 @@ import { categories } from "../../data/categories.js";
     ))}
   </div>
 </section>
+
+<style>
+  .categories {
+    max-width: none;
+    padding: 0;
+  }
+
+  .categories .section-head {
+    padding: 0 24px;
+  }
+
+  .categories .section-head .section-title {
+    font-weight: 800;
+  }
+
+  .categories .section-head .section-description {
+    color: var(--text-muted);
+  }
+
+  .categories-track {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 14px max(24px, calc((100vw - 1232px) / 2)) 30px;
+    margin: -14px 0 -30px;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: max(24px, calc((100vw - 1232px) / 2));
+  }
+
+  .categories-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-card {
+    flex: 0 0 334px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px;
+    background: var(--cat-bg);
+    border: 0.5px solid var(--cat-border);
+    border-radius: 16px;
+    backdrop-filter: blur(50px);
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+    height: 350px;
+    overflow: hidden;
+  }
+
+  .cat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(234, 88, 3, 0.18);
+  }
+
+  .cat-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cat-card h3 {
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--cat-title);
+    margin-bottom: 12px;
+  }
+
+  .pill-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    max-width: 70%;
+  }
+
+  .pill-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cwe-pill {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--pill-text);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .cat-card p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+
+  .cat-card p::-webkit-scrollbar {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .cat-card p {
+    color: #4a4a4a;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag-list span {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+  }
+
+  :global([data-theme="light"]) .cat-card {
+    box-shadow: 0 10px 30px rgba(234, 88, 3, 0.1);
+  }
+
+  @media (max-width: 640px) {
+    .cat-card {
+      flex-basis: 80%;
+      padding: 24px;
+    }
+
+    .categories-track {
+      gap: 14px;
+    }
+  }
+</style>

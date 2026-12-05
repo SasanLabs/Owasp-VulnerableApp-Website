@@ -10,6 +10,8 @@ const {
   title = "VulnerableApp – Benchmark your security scanner against a known target",
   description = "OWASP VulnerableApp: reproducible vulnerability labs for testing and benchmarking SAST & DAST scanners.",
 } = Astro.props;
+const baseUrl = `${import.meta.env.BASE_URL}/`;
+const faviconUrl = `${baseUrl}favicon.png`;
 ---
 
 <!doctype html>
@@ -25,7 +27,7 @@ const {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/png" href="../../public/favicon.png" />
+    <link rel="icon" type="image/png" href={faviconUrl} />
     {/* Runs before first paint so the page never flashes the wrong theme */}
     {/* Runs before first paint so the page never flashes the wrong theme */}
     <script is:inline>
@@ -52,10 +54,10 @@ const {
   </head>
   <body>
     <slot />
-    {/* Announces copy-to-clipboard results to screen readers; see src/scripts/main.js */}
+    {/* Announces copy-to-clipboard results to screen readers; see src/scripts/main.ts */}
     <p class="sr-only" id="live" role="status" aria-live="polite"></p>
     <script>
-      import "../scripts/main.js";
+      import "../scripts/main.ts";
     </script>
   </body>
 </html>

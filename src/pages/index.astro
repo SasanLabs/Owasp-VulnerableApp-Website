@@ -12,7 +12,7 @@ import Footer from "../components/Footer.astro";
 
 <Layout>
   <Nav />
-  <main>
+  <main class="page-main">
     <Hero />
     <Architecture />
     <Features />
@@ -22,3 +22,10 @@ import Footer from "../components/Footer.astro";
   </main>
   <Footer />
 </Layout>
+
+<style>
+  .page-main {
+    position: relative;
+    overflow-x: clip;
+  }
+</style>

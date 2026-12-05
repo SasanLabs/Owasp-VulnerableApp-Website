@@ -13,8 +13,8 @@ import { Icon } from "astro-icon/components";
 
   <div class="section-head">
     <span class="eyebrow">get started</span>
-    <h2 class="gradient-text">Two ways to run it</h2>
-    <p>
+    <h2 class="section-title gradient-text">Two ways to run it</h2>
+    <p class="section-description">
       Run the full ecosystem with Docker Compose, or a single JAR with no
       dependency beyond Java.
       <br />
@@ -90,3 +90,200 @@ import { Icon } from "astro-icon/components";
     </article>
   </div>
 </section>
+
+<style>
+  .start-grid {
+    max-width: 1136px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 60px;
+  }
+
+  .start-card {
+    background: var(--surface-bg);
+    border: 0.5px solid var(--surface-border);
+    border-radius: 12px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+    min-height: 482px;
+    min-width: 0;
+  }
+
+  :global([data-theme="dark"]) .start-card {
+    background: rgba(103, 103, 103, 0.05);
+  }
+
+  :global([data-theme="light"]) .start-card {
+    background: #fffcfa;
+    border-color: #ea5803;
+    box-shadow: 0 10px 30px rgba(234, 88, 3, 0.1);
+  }
+
+  .start-card h3 {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 28.8px;
+    color: var(--text-strong);
+  }
+
+  .start-card small {
+    display: block;
+    margin-top: 5px;
+    font-size: 16px;
+    opacity: 0.9;
+    color: var(--text-subtle);
+  }
+
+  .start-card > p {
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--text-body);
+  }
+
+  .command-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 8px;
+    font-size: 16.7px;
+    color: var(--code-text);
+    position: relative;
+  }
+
+  .command-box code {
+    font: inherit;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    user-select: all;
+    min-width: 0;
+  }
+
+  :global([data-theme="light"]) .command-box {
+    font-weight: 500;
+  }
+
+  .copy-btn {
+    background: none;
+    border: 0;
+    color: var(--copy-icon);
+    cursor: pointer;
+    display: grid;
+    transition: transform 0.2s;
+  }
+
+  .copy-btn:hover {
+    transform: scale(1.15);
+  }
+
+  .copy-btn:active {
+    transform: scale(0.9);
+  }
+
+  .copy-btn.is-copied::after,
+  .copy-btn.is-error::after {
+    content: attr(data-msg);
+    position: absolute;
+    right: 12px;
+    top: -30px;
+    font:
+      500 12px Inter,
+      sans-serif;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .copy-btn.is-copied::after {
+    background: #1f1e2d;
+  }
+
+  .copy-btn.is-error::after {
+    background: #b91c1c;
+  }
+
+  .start-card ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .start-card li {
+    display: flex;
+    gap: 13px;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--text-body);
+    overflow-wrap: anywhere;
+  }
+
+  .start-card li.tall {
+    font-size: 19px;
+    line-height: 40px;
+  }
+
+  .start-card li::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bullet);
+    margin-top: 10px;
+  }
+
+  .start-card li.tall::before {
+    margin-top: 16px;
+  }
+
+  .start-card li a {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1180px) {
+    .start-card > p,
+    .start-card li {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .start-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .start-card {
+      min-height: 0;
+      padding: 28px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .start-card h3 {
+      font-size: 21px;
+    }
+
+    .start-card li,
+    .start-card li.tall,
+    .start-card > p {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .start-card li::before,
+    .start-card li.tall::before {
+      margin-top: 8px;
+    }
+  }
+</style>

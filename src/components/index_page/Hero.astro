@@ -16,7 +16,7 @@ import { LIVE_LABS_URL, GITHUB_URL } from "../../config.js";
   ></i>
 
   <div>
-    <h1 class="gradient-text">
+    <h1 class="hero-title gradient-text">
       Benchmark your security scanner against a known target
     </h1>
     <p class="hero-lead">
@@ -62,3 +62,178 @@ import { LIVE_LABS_URL, GITHUB_URL } from "../../config.js";
     </span>
   </div>
 </header>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+    padding: 146px 24px 133px;
+  }
+
+  .hero-title {
+    max-width: 749px;
+    font-weight: 700;
+    font-size: clamp(30px, 5.2vw, 43px);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    padding-bottom: 4px;
+  }
+
+  .hero-lead {
+    max-width: 749px;
+    font-size: 20px;
+    letter-spacing: 0.2px;
+    margin-top: 22px;
+    color: var(--text);
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-hero {
+    height: 53px;
+    min-width: 190px;
+    padding: 0 20px;
+    border-radius: 12px;
+    border: 2px solid var(--btn1-border);
+    background: var(--btn-primary-bg);
+    color: #fff;
+    font:
+      500 20px Inter,
+      sans-serif;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s,
+      filter 0.2s;
+  }
+
+  :global([data-theme="light"]) .btn-hero {
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .btn-hero.btn-secondary {
+    background: var(--btn2-bg, #fff);
+    color: var(--btn2-text);
+    border-color: var(--btn2-border);
+  }
+
+  :global([data-theme="light"]) .btn-hero.btn-secondary {
+    background: #fff;
+  }
+
+  .btn-hero:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(234, 88, 3, 0.4);
+  }
+
+  .btn-hero:active {
+    transform: scale(0.97);
+  }
+
+  .btn-hero.btn-secondary:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--text-subtle);
+    margin-top: 22px;
+  }
+
+  .hero-meta i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .hero-note {
+    font-size: 20px;
+    color: var(--text-note);
+    max-width: 683px;
+    margin-top: 22px;
+  }
+
+  .hero-warning {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: var(--warn-text);
+    text-align: left;
+  }
+
+  .hero-warning b {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-weight: 500;
+    color: var(--warn-label);
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      padding: 96px 20px 80px;
+    }
+
+    .hero-lead,
+    .hero-note {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding: 72px 16px 64px;
+      gap: 20px;
+    }
+
+    .hero-title {
+      line-height: 1.08;
+    }
+
+    .hero-lead,
+    .hero-note {
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      font-size: 15px;
+      gap: 10px 14px;
+    }
+
+    .btn-hero {
+      width: 100%;
+    }
+
+    .hero-cta {
+      width: 100%;
+      max-width: 340px;
+    }
+  }
+</style>
