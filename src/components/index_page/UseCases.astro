@@ -1,48 +1,36 @@
 ---
-const useCases = [
-  {
-    icon: "ts",
-    title: "Scanner developers",
-    desc: "If you build or contribute to ZAP, Burp extensions, or your own DAST/SAST engine, validate every scan rule against a known, stable target. Write the vulnerability first, then the rule that detects it — test-driven development for security tooling.",
-  },
-  {
-    icon: "sc",
-    title: "Security engineers & AppSec teams",
-    desc: "Use VulnerableApp as a fixed reference point for scanners running in CI/CD. Regression-test the pipeline to catch a tool upgrade, config change, or new release that silently stops detecting what it used to.",
-  },
-  {
-    icon: "ed",
-    title: "Educators, students & researchers",
-    desc: "A documented, versioned bank of vulnerabilities with escalating difficulty levels — the same lab for every student, the same baseline for every paper.",
-  },
-];
+import { Icon } from "astro-icon/components";
+import { useCases } from "../../data/use-cases.js";
 ---
 
 <section class="section" id="use-cases">
   <div class="section-head">
     <span class="eyebrow">USE CASES</span>
-    <h2 class="gradient-text">Built for Security Testing. Designed for Learning.</h2>
+    <h2 class="gradient-text">
+      Built for Security Testing. Designed for Learning.
+    </h2>
     <p>
       Whether you're building scanners, testing defenses, or teaching
-      application security, VulnerableApp provides a controlled environment
-      to explore real vulnerabilities and measure results.
+      application security, VulnerableApp provides a controlled environment to
+      explore real vulnerabilities and measure results.
     </p>
   </div>
   <div class="usecase-grid">
-    {
-      useCases.map((u) => (
-        <article class="usecase-card">
-          <span class="icon-box">
-            <svg width="24" height="24">
-              <use href={`#${u.icon}`} />
-            </svg>
-          </span>
-          <div>
-            <h3>{u.title}</h3>
-            <p>{u.desc}</p>
-          </div>
-        </article>
-      ))
-    }
+    {useCases.map((u) => (
+      <article class="usecase-card">
+        <span class="icon-box">
+          <Icon
+            name={u.icon}
+            width="24"
+            height="24"
+            aria-hidden="true"
+          />
+        </span>
+        <div>
+          <h3>{u.title}</h3>
+          <p>{u.desc}</p>
+        </div>
+      </article>
+    ))}
   </div>
 </section>

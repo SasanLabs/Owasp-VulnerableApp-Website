@@ -1,5 +1,6 @@
 ---
 import { RELEASES_URL } from "../../config.js";
+import { Icon } from "astro-icon/components";
 ---
 
 <section class="section" id="get-started">
@@ -30,9 +31,12 @@ import { RELEASES_URL } from "../../config.js";
           data-copy="docker-compose pull && docker-compose up"
           aria-label="Copy command"
         >
-          <svg width="22" height="22">
-            <use href="#cp" />
-          </svg>
+          <Icon
+            name={"mdi:content-copy"}
+            width="24"
+            height="24"
+            aria-hidden="true"
+          />
         </button>
       </div>
       <ul>
@@ -61,9 +65,12 @@ import { RELEASES_URL } from "../../config.js";
           data-copy="java -jar VulnerableApp-*.jar"
           aria-label="Copy command"
         >
-          <svg width="22" height="22">
-            <use href="#cp" />
-          </svg>
+          <Icon
+            name={"mdi:content-copy"}
+            width="24"
+            height="24"
+            aria-hidden="true"
+          />
         </button>
       </div>
       <ul>

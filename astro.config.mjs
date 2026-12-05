@@ -11,7 +11,8 @@ import icon from "astro-icon";
 // change `base` back to "/" and update the workflow accordingly.
 export default defineConfig({
   site: "https://sasanlabs.github.io",
-  base: "/Owasp-VulnerableApp-Website",
+  base: "/",
+  // base: "/Owasp-VulnerableApp-Website",
   integrations: [
     icon({
       include: {

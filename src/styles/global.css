@@ -663,10 +663,10 @@ h2 {
   border: 1px solid var(--iconbox-border);
   color: var(--brand-start);
 }
-[data-theme="light"] .cat-card .icon-box {
+/* [data-theme="light"] .cat-card .icon-box {
   background: #fff;
   border-color: #e5e7eb;
-}
+} */
 .cwe-pill {
   padding: 4px 8px;
   border-radius: 4px;

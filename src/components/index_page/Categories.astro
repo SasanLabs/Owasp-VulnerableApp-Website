@@ -1,6 +1,6 @@
 ---
-import { categories, displayOrder } from "../../data/categories.js";
-const cards = displayOrder.map((i) => categories[i]);
+import { Icon } from "astro-icon/components";
+import { categories } from "../../data/categories.js";
 ---
 
 <section class="section categories" id="categories">
@@ -12,19 +12,17 @@ const cards = displayOrder.map((i) => categories[i]);
     </p>
   </div>
   <div id="cat" tabindex="0" aria-label="Vulnerability categories">
-    {cards.map((c) => (
+    {categories.map((c) => (
       <article class="cat-card">
         <div class="cat-card-head">
           <span class="icon-box">
-            <img
-              src={c.icon}
-              alt=""
-              width="24"
-              height="24"
-              aria-hidden="true"
-            />
+            <Icon name={c.icon} width="24" height="24" aria-hidden="true" />
           </span>
-          <span class="cwe-pill">{c.cwe}</span>
+          <div class="pill-list">
+            {c.classifications.map((cl) => (
+              <span class={`cwe-pill cwe-pill--${cl.standard.toLowerCase()}`}>{cl.id}</span>
+            ))}
+          </div>
         </div>
         <div>
           <h3>{c.title}</h3>
