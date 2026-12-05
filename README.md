@@ -39,7 +39,7 @@ VulnerableApp is an [OWASP project](https://owasp.org/www-project-vulnerableapp/
 The site is a static build with no backend — it introduces the project and links out to the actual labs, docs and GitHub repositories.
 
 Design built from the project's Figma wireframes.
-Figma file <!-- TODO: add the Figma design link here --> `<https://www.figma.com/design/nAkU7mEUYNVpJSJb3lNIxR/VulnerableApp-Designs?m=auto&t=O8ibGdzf5xsktXuX-1>`
+Figma file `<https://www.figma.com/design/nAkU7mEUYNVpJSJb3lNIxR/VulnerableApp-Designs?m=auto&t=O8ibGdzf5xsktXuX-1>`
 
 ## Features
 
