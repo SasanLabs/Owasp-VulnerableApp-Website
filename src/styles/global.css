@@ -286,13 +286,6 @@ main {
   position: relative;
   overflow-x: clip;
 }
-.glow {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(120px);
-  pointer-events: none;
-  z-index: 0;
-}
 .hero {
   position: relative;
   z-index: 1;
@@ -343,6 +336,13 @@ h1 {
     transform 0.2s,
     box-shadow 0.2s,
     filter 0.2s;
+}
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
 }
 [data-theme="light"] .btn-hero {
   border-color: rgba(255, 255, 255, 0.4);
@@ -416,6 +416,26 @@ h1 {
   margin: 100px auto 0;
   padding: 0 24px;
 }
+/* #arch {
+  background-image: radial-gradient(ellipse 30rem 24rem at 85% 50%, var(--glow-vector), transparent 70%);
+  background-repeat: no-repeat;
+}
+#features {
+  background-image: radial-gradient(ellipse 24rem 16rem at 92% 50%, var(--glow-vector), transparent 70%);
+  background-repeat: no-repeat;
+}
+.categories {
+  background-image: radial-gradient(ellipse 24rem 16rem at 0% 50%, var(--glow-left), transparent 70%);
+  background-repeat: no-repeat;
+}
+#get-started {
+  background-image: radial-gradient(ellipse 20rem 14rem at 5% 55%, var(--glow-vector), transparent 70%);
+  background-repeat: no-repeat;
+}
+#use-cases {
+  background-image: radial-gradient(ellipse 42rem 8rem at 100% 100%, var(--glow-bar), transparent 70%);
+  background-repeat: no-repeat;
+} */
 .section-head {
   text-align: center;
   display: flex;
@@ -643,6 +663,10 @@ h2 {
   transition:
     transform 0.25s,
     box-shadow 0.25s;
+  height: 350px;
+  /* ADD: locks every card to the same height */
+  overflow: hidden;
+  /* ADD: clips anything that doesn't fit */
 }
 .cat-card:hover {
   transform: translateY(-4px);
@@ -667,6 +691,28 @@ h2 {
   background: #fff;
   border-color: #e5e7eb;
 } */
+.cat-card h3 {
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--cat-title);
+  margin-bottom: 12px;
+}
+/* pill row: horizontal scroll instead of wrap/clip */
+.pill-list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* stops drag from bubbling to the outer #cat scroll */
+  scrollbar-width: none;
+  max-width: 70%;
+}
+
+.pill-list::-webkit-scrollbar {
+  display: none;
+}
+
 .cwe-pill {
   padding: 4px 8px;
   border-radius: 4px;
@@ -675,18 +721,39 @@ h2 {
   background: var(--pill-bg);
   border: 1px solid var(--pill-border);
   color: var(--pill-text);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.cat-card h3 {
-  font-weight: 700;
-  font-size: 22px;
-  color: var(--cat-title);
-  margin-bottom: 12px;
-}
+
+/* description: vertical scroll instead of line-clamp */
 .cat-card p {
   font-size: 16px;
   line-height: 1.5;
   color: var(--text-muted);
+  flex: 1 1 auto;
+  min-height: 0;
+  /* required for overflow-y to work inside a flex column */
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  /* stops the card's internal scroll from scrolling the page */
+  scrollbar-width: none;
 }
+
+.cat-card p::-webkit-scrollbar {
+  display: none;
+}
+
+/* global.css — one reusable primitive, used by any section */
+/* .section-glow {
+  position: absolute;
+  width: var(--glow-w, 300px);
+  height: var(--glow-h, 150px);
+  background: var(--glow-color, var(--glow-vector));
+  filter: blur(var(--glow-blur, 120px));
+  transform: rotate(var(--glow-rot, 0deg));
+  pointer-events: none;
+  z-index: -1;
+} */
 [data-theme="light"] .cat-card p {
   color: #4a4a4a;
 }

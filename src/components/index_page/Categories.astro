@@ -20,14 +20,12 @@ import { categories } from "../../data/categories.js";
           </span>
           <div class="pill-list">
             {c.classifications.map((cl) => (
-              <span class={`cwe-pill cwe-pill--${cl.standard.toLowerCase()}`}>{cl.id}</span>
+              <span class="cwe-pill">{cl.id}</span>
             ))}
           </div>
         </div>
-        <div>
-          <h3>{c.title}</h3>
-          <p>{c.desc}</p>
-        </div>
+        <h3>{c.title}</h3>
+        <p>{c.desc}</p>
         <div class="tag-list">
           {c.tags.map((t) => (
             <span>{t}</span>
