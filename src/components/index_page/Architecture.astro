@@ -1,0 +1,256 @@
+---
+import { labs } from "../../data/labs";
+---
+
+<section class="section" id="arch" style="margin-top: 0">
+  <div class="arch-panel">
+
+    <i
+      class="glow"
+      aria-hidden="true"
+      style="--x:50px;--y:27px;--w:172px;--h:152px;--o:0.6;--blur:0px;--c:var(--glow-vector);--lx:158px;--ly:-30px"
+    ></i>
+
+    <h2 class="section-title arch-title gradient-text">OWASP VulnerableApp Architecture</h2>
+    <div class="arch-box">
+      <div class="arch-facade">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <b>VulnerableApp-Facade</b>
+          <em>(Unified UI + Gateway Layer)</em>
+        </div>
+        <p>
+          A gateway that routes requests to each lab and provides a common UI
+          &amp; API schema across all backends. It contains no vulnerabilities
+          itself.
+        </p>
+      </div>
+      <div class="arch-row">
+        <div class="arch-track" id="track">
+          {labs.map((lab) => (
+            <article class="arch-card" style={`--accent:${lab.accent}`}>
+              <span class="arch-tile">
+                <img src={lab.Icon.src} alt={`${lab.name} icon`} />
+              </span>
+              <div class="arch-card-title">
+                <b>{lab.name}</b>
+                <span>{lab.stack}</span>
+              </div>
+              <p>{lab.desc}</p>
+            </article>
+          ))}
+        </div>
+        <button class="arch-next" id="next" aria-label="Scroll labs">
+          <svg width="39" height="39" viewBox="0 0 39 39" fill="none">
+            <path
+              d="M15 12l10 7-10 8"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .arch-panel {
+    max-width: 1162px;
+    margin: 0 auto;
+    background: var(--panel-bg);
+    border: 0.5px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 16px 22px 22px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .arch-title {
+    text-align: center;
+    padding: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  .arch-box {
+    position: relative;
+    margin-top: 78px;
+    padding: 134px 19.5px 19.5px;
+    background: var(--inner-bg);
+    border: 0.5px solid var(--inner-border);
+    border-radius: 8px;
+  }
+
+  .arch-facade {
+    position: absolute;
+    top: -66.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(588px, calc(100% - 32px));
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    background: var(--facade-bg);
+    border: 0.5px solid var(--facade-border);
+    border-radius: 8px;
+  }
+
+  .arch-facade b {
+    font-size: 24px;
+    letter-spacing: 0.24px;
+    color: var(--text-heading);
+  }
+
+  .arch-facade em {
+    font-style: normal;
+    font-size: 19px;
+    opacity: 0.9;
+    color: var(--text-caption);
+  }
+
+  .arch-facade p {
+    font-size: 16px;
+    color: var(--text-body);
+  }
+
+  .arch-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .arch-track {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 8px 0;
+    margin: -8px 0;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    align-items: stretch;
+  }
+
+  .arch-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .arch-card {
+    flex: 1 0 220px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 19px;
+    padding: 20px 15px;
+    background: var(--card-bg);
+    border: 0.5px solid var(--inner-border);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    color: var(--text-body);
+    transition:
+      transform 0.25s,
+      border-color 0.25s;
+  }
+
+  .arch-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .arch-tile {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+
+  .arch-card-title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 19px;
+  }
+
+  .arch-card-title b {
+    color: var(--accent);
+  }
+
+  .arch-card-title span {
+    opacity: 0.9;
+    color: var(--text-caption);
+  }
+
+  .arch-next {
+    flex: none;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: var(--arrow-bg);
+    border: 0.5px solid var(--arrow-border);
+    color: var(--arrow-icon);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .arch-next:hover {
+    transform: translateX(3px);
+  }
+
+  .arch-next:active {
+    transform: scale(0.92);
+  }
+
+  :global([data-theme="light"]) .arch-card,
+  :global([data-theme="light"]) .arch-facade,
+  :global([data-theme="light"]) .arch-panel {
+    box-shadow: 0 10px 30px rgba(234, 88, 3, 0.1);
+  }
+
+  @media (max-width: 640px) {
+    .arch-panel {
+      padding: 12px 12px 14px;
+    }
+
+    .arch-card {
+      flex-basis: 78%;
+    }
+
+    .arch-row {
+      align-items: flex-start;
+    }
+
+    .arch-next {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .arch-box {
+      padding: 0 14px 14px;
+      margin-top: 52px;
+    }
+
+    .arch-facade {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      margin: -40px auto 24px;
+      width: 100%;
+    }
+  }
+</style>
