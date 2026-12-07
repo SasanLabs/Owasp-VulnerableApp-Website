@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [
     icon({
       include: {
-        "simple-icons": ["github", "youtube", "x"],
+        "simple-icons": ["github", "linkedin", "youtube"],
       },
     }),
   ],
