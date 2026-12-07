@@ -28,6 +28,21 @@ export const GETTING_STARTED_URL =
 export const BENCHMARKING_URL =
     `${GETTING_STARTED_URL}#benchmarking-your-scanner`;
 
+export const ABOUT_URL =
+    "https://github.com/SasanLabs#welcome-to-sasanlabs-";
+
+export const COMMUNITY_URL =
+    "https://github.com/orgs/SasanLabs/discussions";
+
+// Replace with the leaderboard page once it exists.
+export const LEADERBOARD_URL = "#";
+
+export const LINKEDIN_URL =
+    "https://www.linkedin.com/company/sasan-labs/";
+
+export const YOUTUBE_URL =
+    "https://www.youtube.com/@sasanlabs";
+
 export const DISCUSSIONS_URL =
     `${GITHUB_URL}/discussions`;
 
