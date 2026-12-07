@@ -1,7 +1,7 @@
-import JavaIcon from "../../public/assets/java.png";
-import JspIcon from "../../public/assets/jsp.png";
-import PhpIcon from "../../public/assets/php.png";
-import LlmIcon from "../../public/assets/llm.png";
+import JavaIcon from "../assets/java.png";
+import JspIcon from "../assets/jsp.png";
+import PhpIcon from "../assets/php.png";
+import LlmIcon from "../assets/llm.png";
 
 export const labs = [
     {

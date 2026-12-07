@@ -109,6 +109,7 @@ Owasp-VulnerableApp-Website/
 │   ├── pages/            # Each file here = one page (index.astro = homepage)
 │   ├── layouts/          # Shared page shell (<head>, global structure)
 │   ├── components/       # Reusable UI, grouped by where it's used
+│   ├── assets/           # Images imported in code (bundled with hashed names)
 │   ├── data/              # Page content as data (easy to edit, no markup needed)
 │   ├── scripts/          # Client-side JS
 │   ├── styles/           # Global CSS & theme variables
